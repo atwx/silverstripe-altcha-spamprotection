@@ -1,5 +1,5 @@
 {
-    "name": "atwx/silverstripe-altcha-spamprotection",
+    "name": "sunnysideup/altcha-spamprotection",
     "description": "Silverstripe Spamprotection module using Altcha",
     "type": "silverstripe-vendormodule",
     "keywords": [
@@ -12,6 +12,9 @@
         "userforms"
     ],
     "license": "BSD-3-Clause",
+    "replace": {
+        "atwx/silverstripe-altcha-spamprotection": "*"
+    },
     "require": {
         "php": "^8.2",
         "silverstripe/framework": "^5.0|^6.0",

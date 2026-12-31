@@ -2,6 +2,8 @@
 
 This is a SilverStripe module that integrates the Altcha library with userforms to provide simple server-side CAPTCHA-like challenges for form spam protection.
 
+This is a fork of [atwx/silverstripe-altcha-spamprotection](https://github.com/atwx/silverstripe-altcha-spamprotection), kept up to date with newer versions of Altcha. The PHP namespace is unchanged, so it replaces the original without any config changes.
+
 ## Overview
 
 The package provides an `AltchaField` that can be added to SilverStripe forms. It creates challenges via the altcha-org/altcha library and validates solutions on the server side.
@@ -18,7 +20,7 @@ The package depends on `altcha-org/altcha` (see `composer.json`).
 Install the package using Composer from the root of your SilverStripe project:
 
 ```bash
-composer require atwx/silverstripe-altcha-spamprotection
+composer require sunnysideup/altcha-spamprotection
 ```
 
 If necessary, run your project's dev/build step (for example `vendor/bin/sake dev/build`) or your usual deployment steps to ensure any configuration is picked up.
