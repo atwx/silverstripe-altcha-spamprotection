@@ -13,7 +13,7 @@ The package provides an `AltchaField` that can be added to SilverStripe forms. I
 - PHP 8.2+
 - SilverStripe 6
 
-The package depends on `altcha-org/altcha` (see `composer.json`).
+The package depends on `altcha-org/altcha` 2 (using its V1 API, namespace `AltchaOrg\Altcha\V1`) and ships version 3 of the browser widget. To rebuild the widget, run `npm ci` and `npm run build`. The field wrapper has the class `altcha-field` (not `altcha`, which the widget's own styles hide).
 
 ## Installation
 

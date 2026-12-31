@@ -2,10 +2,10 @@
 
 namespace Atwx\SilverstripeAltchaSpamprotection\Forms;
 
-use AltchaOrg\Altcha\Altcha;
-use AltchaOrg\Altcha\Challenge;
-use AltchaOrg\Altcha\ChallengeOptions;
-use AltchaOrg\Altcha\Hasher\Algorithm;
+use AltchaOrg\Altcha\V1\Altcha;
+use AltchaOrg\Altcha\V1\Challenge;
+use AltchaOrg\Altcha\V1\ChallengeOptions;
+use AltchaOrg\Altcha\V1\Hasher\Algorithm;
 use SilverStripe\Control\Director;
 use SilverStripe\Core\Manifest\ModuleLoader;
 use SilverStripe\Core\Validation\ValidationResult;
@@ -73,6 +73,14 @@ class AltchaField extends FormField
         $this->altcha = new Altcha($hmac_key);
     }
 
+
+    /**
+     * Used as a CSS class on the field wrapper. Not "altcha", as the widget's own styles hide that.
+     */
+    public function Type()
+    {
+        return 'altcha-field';
+    }
 
     public function generateChallenge(): Challenge
     {

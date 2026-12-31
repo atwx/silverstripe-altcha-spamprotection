@@ -1,7 +1,7 @@
 <altcha-widget
-    <% if $Debug %>debug="1"<% end_if %>
+    <% if $Debug %>configuration='{"debug": true}'<% end_if %>
     id="$ID.ATT"
     name="$Name.ATT"
     auto="onload"
-    challengeurl="$ChallengeUrl.ATT"
+    challenge="$ChallengeUrl.ATT"
 ></altcha-widget>
