@@ -3,9 +3,9 @@
 namespace Atwx\SilverstripeAltchaSpamprotection\Tests\Unit\Forms;
 
 use Atwx\SilverstripeAltchaSpamprotection\Forms\AltchaField;
-use AltchaOrg\Altcha\Altcha;
-use AltchaOrg\Altcha\Challenge;
-use AltchaOrg\Altcha\Hasher\Algorithm;
+use AltchaOrg\Altcha\V1\Altcha;
+use AltchaOrg\Altcha\V1\Challenge;
+use AltchaOrg\Altcha\V1\Hasher\Algorithm;
 use SilverStripe\Core\Injector\Injector;
 use SilverStripe\Core\Kernel;
 use SilverStripe\Dev\SapphireTest;

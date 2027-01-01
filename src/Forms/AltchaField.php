@@ -2,11 +2,12 @@
 
 namespace Atwx\SilverstripeAltchaSpamprotection\Forms;
 
-use AltchaOrg\Altcha\Altcha;
-use AltchaOrg\Altcha\Challenge;
-use AltchaOrg\Altcha\ChallengeOptions;
-use AltchaOrg\Altcha\Hasher\Algorithm;
+use AltchaOrg\Altcha\V1\Altcha;
+use AltchaOrg\Altcha\V1\Challenge;
+use AltchaOrg\Altcha\V1\ChallengeOptions;
+use AltchaOrg\Altcha\V1\Hasher\Algorithm;
 use SilverStripe\Control\Director;
+use SilverStripe\Core\Manifest\ModuleLoader;
 use SilverStripe\Core\Validation\ValidationResult;
 use SilverStripe\Forms\FormField;
 use SilverStripe\View\Requirements;
@@ -73,6 +74,14 @@ class AltchaField extends FormField
     }
 
 
+    /**
+     * Used as a CSS class on the field wrapper. Not "altcha", as the widget's own styles hide that.
+     */
+    public function Type()
+    {
+        return 'altcha-field';
+    }
+
     public function generateChallenge(): Challenge
     {
         $algorithm = Algorithm::from($this->config()->get('algorithm'));
@@ -88,14 +97,17 @@ class AltchaField extends FormField
 
     public function Field($properties = []): string
     {
-        Requirements::javascript('atwx/silverstripe-altcha-spamprotection:client/dist/main.js', 
+        // Looked up rather than hardcoded, so that a fork with another package name works too
+        $module = ModuleLoader::inst()->getManifest()->getModuleByPath(__DIR__)->getName();
+
+        Requirements::javascript($module . ':client/dist/main.js', 
             [
                 'defer' => true,
                 'async' => true,
                 'type' => 'module'
             ]
         );
-        Requirements::css('atwx/silverstripe-altcha-spamprotection:client/dist/main2.css');
+        Requirements::css($module . ':client/dist/main2.css');
 
         $challengeUrl = $this->config()->get('challenge_endpoint');
         $fieldName = $this->getName();
